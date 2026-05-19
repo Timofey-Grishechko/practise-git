@@ -1,22 +1,25 @@
 package main
 
 import (
-	"context"
-	"practice_git/feature_postgres/simple_connection"
-	"practice_git/feature_postgres/simple_sql"
+	"os"
 )
 
 func main() {
-	ctx := context.Background()
-
-	conn, err := simple_connection.CheckConnection(ctx)
+	_, err := os.Create("out/newfile.txt")
 	if err != nil {
 		panic(err)
 	}
 
-	if err := simple_sql.CreateTable(ctx, conn); err != nil {
-		panic(err)
-	}
+	// ctx := context.Background()
+
+	// conn, err := simple_connection.CheckConnection(ctx)
+	// if err != nil {
+	// 	panic(err)
+	// }
+
+	// if err := simple_sql.CreateTable(ctx, conn); err != nil {
+	// 	panic(err)
+	// }
 
 	// newTask := simple_sql.TaskModel{
 	// 	Title:       "Покормить собаку",
